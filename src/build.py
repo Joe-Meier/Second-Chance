@@ -1,7 +1,6 @@
 """Builds ../index.html from template.html, inlining every asset as a data URI.
 
-The display font (PP Formula Condensed Bold) is licensed and is not committed.
-Put your licensed copy at src/fonts/PPFormulaCondensed-Bold.otf before building.
+The display font, PP Formula Condensed Bold, is in src/fonts/ under the web license.
 Run: python3 src/build.py
 """
 import base64, glob, json, os, sys
@@ -13,7 +12,7 @@ uri = lambda p, m: 'data:%s;base64,%s' % (m, b64(os.path.join(A, p)))
 
 fonts = glob.glob(os.path.join(S, 'fonts', '*Formula*.otf'))
 if not fonts:
-    sys.exit('Missing font: put PPFormulaCondensed-Bold.otf in src/fonts/ (it is gitignored).')
+    sys.exit('Missing font: expected PPFormulaCondensed-Bold.otf in src/fonts/.')
 
 t = open(os.path.join(S, 'template.html')).read()
 imgs = {os.path.basename(f)[:-4]: 'data:image/png;base64,' + b64(f)
