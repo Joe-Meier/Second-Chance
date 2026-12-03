@@ -21,9 +21,9 @@ Edit `src/template.html`, then rebuild:
 python3 src/build.py
 ```
 
-The build inlines everything in `src/assets/` into `index.html`.
+The build inlines everything in `src/assets/` and `src/fonts/` into `index.html`.
 
-The display font, PP Formula Condensed Bold, is a licensed font, so it isn't committed. Put your copy at `src/fonts/PPFormulaCondensed-Bold.otf` before building.
+The display font, PP Formula Condensed Bold, is in `src/fonts/` and is used under a web license.
 
 ---
 
