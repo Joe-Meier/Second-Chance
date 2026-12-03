@@ -1,0 +1,546 @@
+<title>{{TITLE}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a candy brand's campaign microsite in the outreach deck's look; deadpan apology
+   IDEA the deck come to life: white and soft-pink grain sweeps, red type, pill frames, a pink football field, film dust
+   PICTURE the candy hearts floating around a huge red SECOND CHANCE HEARTS headline, countdown in a pill frame
+   COLOUR white, soft pink, candy red, field pink; no purple
+   TYPE PP Formula Condensed Bold for display, DM Sans for statements and body, a marker hand for "xo" notes
+   LAYOUT everything centred in one column; hearts frame the hero on laptop and sit in a band above the title on phone */
+@font-face{font-family:"Formula";src:url(data:font/otf;base64,{{FONT}}) format("opentype");font-weight:700;font-display:block}
+:root{color-scheme:light;--red:#e00b1f;--deep:#b8081a;--pink:#ffb3cd;--soft:#ffe3ec;--blush:#fff4f8;--hl:#ffc4d8;--ink:#2b0a0f;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.5,.5,1);--fy:.16}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;cursor:url("{{CUR}}") 22 20,auto}
+a,button,label,select,summary,.h,.tilt,[role=button],input[type=checkbox],input[type=radio]{cursor:url("{{CURP}}") 24 22,pointer}
+input[type=text]{cursor:text}
+body{margin:0;background:#fff;color:var(--red);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;background:url("{{GRAINI}}") center/cover;mix-blend-mode:multiply;opacity:.5}
+.band{position:relative;padding-block:clamp(64px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;position:relative;text-align:center}
+.disp{font-family:Formula,"Barlow Condensed",Impact,sans-serif;font-weight:700;line-height:.9;letter-spacing:-.005em;text-transform:uppercase;margin:0}
+.state{font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+.lead{margin:18px auto 0;max-width:34em;font-size:clamp(17px,1.4vw,19px);font-weight:500;text-wrap:balance}
+a{color:inherit}
+.soft{background:radial-gradient(circle at 100% 100%,#ff9cc2 0,#ffc9dc 22%,rgba(255,227,236,0) 55%),radial-gradient(circle at 0 0,#ffe6ef 0,rgba(255,255,255,0) 40%),#fff}
+.field{background-color:var(--pink);background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),rgba(255,255,255,.75) calc(10% - 3px) 10%)}
+/* page gradient: white -> pink -> red, one stop per section edge */
+#top{background:linear-gradient(#fff 0%,#fff 55%,#fff4f7 100%)}
+#film{background:linear-gradient(#fff4f7,#ffe8ef)}
+#stickers{background:linear-gradient(#ffe8ef,#ffd8e4)}
+#nominate{background-color:transparent;background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),rgba(255,255,255,.7) calc(10% - 3px) 10%),linear-gradient(#ffd8e4,#ffc3d5)}
+#plans{background:linear-gradient(#ffc3d5,#ffb0c8)}
+#end{background:linear-gradient(#ffb0c8 0%,#f7798f 9%,#ec3a52 20%,var(--red) 34%,var(--red) 100%)}
+.film-fx{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.55;background:url("{{GRAIN1}}") center/cover;animation:flick 1.2s steps(1) infinite}
+.rule{display:block;width:min(560px,80%);height:1px;background:currentColor;margin:0 auto;position:relative;opacity:.8}
+.rule::after{content:"";position:absolute;left:50%;top:10px;width:12px;height:1px;background:currentColor;translate:-50% 0}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:93;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));transition:padding .35s var(--ease),background .35s,box-shadow .35s}
+nav.scrolled{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(224,11,31,.12)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1240px;text-align:left}
+.brand{display:flex;align-items:center;text-decoration:none;font-family:Formula,sans-serif;text-transform:uppercase;font-size:24px;line-height:1;color:var(--red)}
+.brand img{display:block;height:34px;width:auto}
+nav ul{display:flex;gap:clamp(14px,2.2vw,28px);list-style:none;margin:0;padding:0}
+nav ul a{position:relative;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:12px calc(18px - .06em) 10px 18px;border-radius:99px;white-space:nowrap;transition:background .25s}
+.pill:hover{background:var(--deep)}
+.prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform-origin:left;transform:scaleX(0)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;padding-top:calc(96px + env(safe-area-inset-top,0px));padding-bottom:64px}
+.hero .wrap{z-index:2;width:100%}
+.tagpill{display:inline-block;border:1.5px solid var(--red);border-radius:99px;padding:8px calc(16px - .08em) 6px 16px;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.herologo{display:block;width:clamp(180px,17vw,240px);height:auto;margin:0 auto 16px}
+.hero h1{font-size:clamp(72px,11.4vw,172px);line-height:.84;margin-top:clamp(20px,2.2vw,30px)}
+.ln{display:block;overflow:hidden;padding:.24em .06em .08em;margin:-.24em -.06em -.08em}
+.ln>span{display:inline-block}
+.hero .lead{max-width:30em}
+.count{display:inline-flex;align-items:flex-start;justify-content:center;gap:clamp(6px,1.2vw,14px);border:2px solid var(--red);border-radius:999px;padding:12px clamp(22px,4vw,48px) 12px;margin-top:28px;background:rgba(255,255,255,.6)}
+.count div{min-width:2.1ch;perspective:300px}
+.count b{display:block;font-family:Formula,sans-serif;font-size:clamp(50px,6vw,84px);line-height:1;padding-top:calc(var(--fy)*2em);font-variant-numeric:tabular-nums}
+.count b.flip{animation:flip .55s var(--ease)}
+.count small{display:block;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.count i{font-family:Formula,sans-serif;font-style:normal;font-size:clamp(40px,5vw,68px);line-height:1;opacity:.5;padding-top:calc(var(--fy)*2.4em)}
+.cap{margin:12px 0 0;font-weight:500;font-size:15px}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 24px;margin-top:26px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;text-align:center;background:var(--red);color:#fff;text-decoration:none;font-family:Formula,sans-serif;text-transform:uppercase;font-size:clamp(24px,2.4vw,30px);padding:calc(13px + var(--fy)*1em) 30px calc(13px - var(--fy)*1em);border:0;border-radius:99px;line-height:1;transition:background .25s,translate .3s var(--ease),box-shadow .3s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);translate:-130% 0;transition:translate .75s var(--ease)}
+.btn:hover{background:var(--deep);translate:0 -2px;box-shadow:0 14px 28px -14px rgba(184,8,26,.7)}
+.btn:hover::after{translate:130% 0}
+.ghost{font-weight:700;text-underline-offset:5px}
+.btn:focus-visible,.pill:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.pick input:focus-visible+img{outline:2px dashed var(--red);outline-offset:2px;border-radius:14px}
+.hearts{position:absolute;inset:0;z-index:1;pointer-events:none}
+.h{position:absolute;pointer-events:auto;will-change:translate}
+.h img{width:100%;display:block;animation:bob 6s ease-in-out infinite alternate;animation-delay:var(--b,0s);-webkit-user-drag:none;user-select:none}
+.h::after{content:"";position:absolute;left:16%;right:16%;bottom:-8%;height:10%;background:radial-gradient(closest-side,rgba(184,8,26,.16),transparent);z-index:-1}
+.p1{width:15%;left:2%;top:15%;rotate:-10deg;--b:-1s}
+.p2{width:12%;left:9%;top:60%;rotate:9deg;--b:-3s}
+.p3{width:14%;right:2%;top:13%;rotate:11deg;--b:-2s}
+.p4{width:12%;right:9%;top:58%;rotate:-9deg;--b:-4s}
+.p5{width:6.5%;left:4%;top:86%;rotate:-14deg;--b:-1.6s}
+.p6{width:6.5%;right:4%;top:84%;rotate:15deg;--b:-2.8s}
+
+
+/* marquee */
+.mqwrap{overflow:hidden;padding-block:22px;margin-block:-64px -40px;position:relative;z-index:3}
+.mq{white-space:nowrap;font-family:Formula,sans-serif;text-transform:uppercase;font-size:clamp(28px,3.2vw,42px);line-height:1;padding-block:calc(11px + var(--fy)*1em) calc(11px - var(--fy)*1em);width:110%;margin-left:-5%;background:var(--pink);color:var(--red);rotate:-1.6deg}
+.mq>div{display:inline-block;will-change:transform}
+.mq img{width:1.1em;height:1.1em;margin:0 .5em;vertical-align:-.2em}
+
+/* film */
+.film h2,.stk h2,.nom h2,.plans h2{font-size:clamp(56px,7.6vw,112px);margin-top:28px}
+.vwrap{margin-top:clamp(32px,4vw,56px)}
+.vframe{position:relative;max-width:1180px;margin:0 auto;aspect-ratio:16/9;border-radius:28px;overflow:hidden;transform-origin:50% 0;will-change:transform;box-shadow:0 40px 80px -40px rgba(184,8,26,.45)}
+.yd{position:absolute;left:0;right:0;display:flex;justify-content:space-around;font-family:Formula,sans-serif;font-size:clamp(28px,4.5vw,64px);color:rgba(255,255,255,.85);line-height:1}
+.yd.t{top:4%}.yd.b{bottom:4%;transform:rotate(180deg)}
+.vtitle{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:clamp(8px,1.4vw,16px);padding:16px}
+.vtitle .disp{font-size:clamp(36px,7vw,104px);color:var(--red)}
+.play{width:clamp(60px,7.5vw,100px);aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:scale .4s var(--spring);animation:ring 2.4s ease-out infinite}
+.play::before{content:"";width:32%;height:36%;margin-left:9%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.vframe:hover .play{scale:1.1}
+.xo{position:absolute;font-family:"Permanent Marker",cursive;color:#1a0a0d;font-size:clamp(18px,2.6vw,36px);line-height:1;transform:rotate(-6deg)}
+.vtag{position:absolute;left:16px;bottom:14px;background:#fff;color:var(--red);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:7px calc(12px - .06em) 5px 12px;border-radius:99px}
+.vmsg{position:absolute;left:50%;bottom:14px;translate:-50% 16px;opacity:0;background:var(--red);color:#fff;font-weight:700;font-size:15px;padding:9px 16px;border-radius:99px;transition:opacity .3s,translate .4s var(--spring);width:max-content;max-width:calc(100% - 24px);text-align:center;line-height:1.25;text-wrap:balance}
+.vmsg.on{opacity:1;translate:-50% 0}
+
+/* stickers */
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px;margin-top:clamp(32px,4vw,52px)}
+.grid figure{margin:0}
+.tilt{transition:transform .25s var(--ease);transform-style:preserve-3d}
+.grid img{width:100%;display:block;animation:bob 5s ease-in-out infinite alternate;animation-delay:var(--b,0s)}
+.grid figcaption{font-size:14px;line-height:1.35;font-weight:500;margin-top:4px}
+.grid figcaption b{display:block;font-family:Formula,sans-serif;font-weight:700;font-size:24px;text-transform:uppercase;line-height:1.05}
+.how{display:inline-block;margin-top:clamp(36px,4vw,56px);border:2px solid var(--red);border-radius:32px;padding:22px clamp(20px,3vw,40px);background:#fff;max-width:980px}
+.how h3{font-size:clamp(30px,3vw,40px)}
+.how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:14px 0 0;padding:0;counter-reset:s}
+.how li{counter-increment:s;font-size:15px;line-height:1.4;font-weight:500}
+.how li::before{content:counter(s);display:block;font-family:Formula,sans-serif;font-size:34px;line-height:1}
+.note{font-size:13px;margin:12px 0 0;opacity:.85}
+
+
+/* phone */
+.stk-layout{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(36px,4vw,56px)}
+.phone{position:relative;z-index:91;width:min(330px,86vw);margin:0 auto;aspect-ratio:9/19;background:#151515;border-radius:56px;padding:11px;box-shadow:0 0 0 2px #3a3a3c,0 50px 90px -40px rgba(184,8,26,.55);text-align:left}
+.scr{position:relative;height:100%;border-radius:46px;overflow:hidden;background:#fff;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;color:#000}
+.sb{position:relative;display:flex;justify-content:space-between;align-items:center;height:46px;padding:4px 28px 0 34px;font-weight:600;font-size:15px;flex:none}
+.isl{position:absolute;left:50%;top:11px;width:98px;height:28px;border-radius:20px;background:#000;translate:-50% 0}
+.sbr{display:flex;align-items:center;gap:6px}
+.sig{display:flex;align-items:flex-end;gap:1.5px;height:11px}
+.sig i{width:3px;background:#000;border-radius:1px}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
+.bat{width:24px;height:12px;border:1.5px solid rgba(0,0,0,.45);border-radius:4px;position:relative}
+.bat::before{content:"";position:absolute;inset:1.5px;right:5px;background:#000;border-radius:1.5px}
+.hdr{position:relative;display:grid;justify-items:center;gap:3px;padding:2px 0 8px;border-bottom:.5px solid #d8d8dc;background:#f9f9f9;flex:none}
+.hdr .back{position:absolute;left:12px;top:4px;font-size:34px;line-height:.8;color:#0a7cff}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(#a5abb8,#858a96);color:#fff;display:grid;place-items:center;font-weight:600;font-size:18px}
+.hdr b{font-weight:500;font-size:11px}
+.chat{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22px);mask-image:linear-gradient(transparent,#000 22px);display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:10px 12px 8px;min-height:0}
+.msg{max-width:78%;padding:7px 12px 8px;border-radius:19px;font-size:15px;line-height:1.28;animation:msgin .55s var(--ease) both}
+.them{align-self:flex-start;background:#e9e9eb}
+.me{align-self:flex-end;background:#0a7cff;color:#fff}
+.ts{align-self:center;font-size:11px;color:#8e8e93;margin:4px 0 6px}
+.rcpt{align-self:flex-end;font-size:11px;color:#8e8e93;margin-top:1px}
+.smsg{align-self:flex-end;width:92px;margin:2px 4px;rotate:var(--r);animation:slap .7s var(--spring) both;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
+.smsg img{width:100%;display:block}
+.typing{align-self:flex-start;background:#e9e9eb;border-radius:19px;padding:11px 13px;display:flex;gap:4px;animation:msgin .3s var(--ease) both}
+.typing i{width:8px;height:8px;border-radius:50%;background:#9b9ba1;animation:dot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 10px 8px;flex:none}
+.plus{width:32px;height:32px;border-radius:50%;background:#e9e9eb;color:#8e8e93;display:grid;place-items:center;font-size:24px;line-height:1;flex:none}
+.field-i{flex:1;border:1px solid #d1d1d6;border-radius:18px;padding:6px 14px;color:#b0b0b5;font-size:15px}
+.drawer{flex:none;background:#f2f2f7;border-top:.5px solid #d8d8dc;display:flex;flex-direction:column;padding:8px 10px 30px}
+.scr::after{content:"";position:absolute;left:50%;bottom:8px;width:36%;height:5px;border-radius:3px;background:#000;translate:-50% 0}
+.dh{font-size:11px;font-weight:600;color:#8e8e93;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px 4px}
+.dgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:auto}
+.dgrid button{border:0;background:none;padding:3px;border-radius:12px;transition:background .2s,scale .2s var(--spring)}
+.dgrid button:hover{background:#e3e3e8;scale:1.08}
+.dgrid img{width:100%;display:block}
+.stk-side{min-width:0}
+.hint{margin:clamp(18px,2vw,26px) 0 0;color:var(--red);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.stk-side .grid{margin-top:0}
+.ts b{font-weight:600}
+
+.grid figure{border-radius:20px;transition:background .2s}
+.grid figure:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.grid figure.sent figcaption b::after{content:" · Sent";font-family:"DM Sans",sans-serif;font-size:12px;letter-spacing:.04em}
+@keyframes msgin{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes slap{from{opacity:0;scale:1.7;rotate:-24deg}to{opacity:1;scale:1}}
+@keyframes dot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+
+/* nominate */
+.nom h2{margin-top:0}
+.ncard{max-width:760px;margin:clamp(28px,3vw,44px) auto 0;background:#fff;border-radius:28px;padding:clamp(20px,3vw,34px);text-align:left;color:var(--ink);box-shadow:0 40px 80px -40px rgba(184,8,26,.5)}
+.nom .lead{color:var(--red)}
+.ncard form{display:grid;gap:18px}
+label,legend{font-weight:700;display:block;margin-bottom:6px;color:var(--red)}
+fieldset{border:0;padding:0;margin:0}
+input[type=text],select{font:inherit;font-size:17px;padding:12px 16px;border:2px solid #ffc4d8;background:#fff;width:100%;border-radius:14px;color:var(--ink);transition:border-color .2s}
+input[type=text]:focus,select:focus{border-color:var(--red);outline:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.checks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 18px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:0;color:var(--ink);line-height:1.35}
+.checks input{width:20px;height:20px;accent-color:var(--red);flex:none;margin:1px 0 0}
+.picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pick{margin:0;position:relative}
+.pick input{position:absolute;opacity:0}
+.pick img{width:100%;display:block;padding:4px;transition:scale .35s var(--spring),opacity .25s,filter .25s}
+.pick:hover img{scale:1.08}
+.picks:has(input:checked) .pick img{opacity:.45;filter:saturate(.55)}
+.picks .pick:hover img{opacity:.85;filter:none}
+.picks .pick input:checked+img{opacity:1;scale:1.22;filter:drop-shadow(0 0 10px rgba(255,179,205,.95)) drop-shadow(0 8px 10px rgba(184,8,26,.3));animation:pickpop .55s var(--spring)}
+@keyframes pickpop{0%{scale:.9;rotate:-10deg}55%{scale:1.32;rotate:6deg}100%{scale:1.22;rotate:0deg}}
+.submit{text-align:center}
+.result{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:20px;align-items:center;animation:popcard .7s var(--spring) both;background:var(--blush);border-radius:20px;padding:18px}
+.result img{width:100%}
+.result h3{color:var(--red);font-size:clamp(30px,3vw,42px)}
+.result .odds{font-family:Formula,sans-serif;font-size:clamp(56px,6vw,84px);line-height:1;color:var(--red)}
+.result p{margin:6px 0 0}
+.copy{margin-top:12px;background:#fff;border:2px solid var(--red);color:var(--red);font:700 14px "DM Sans",sans-serif;padding:8px 14px;border-radius:99px}
+.copy:hover{background:var(--red);color:#fff}
+
+/* plans */
+.zip{display:flex;justify-content:center;gap:10px;margin-top:24px;flex-wrap:wrap}
+.zip input{max-width:260px;text-align:center}
+.zip .btn{font-size:22px;padding:calc(12px + var(--fy)*1em) 22px calc(12px - var(--fy)*1em)}
+.plist{list-style:none;margin:22px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:980px;text-align:left}
+.plist li{background:#fff;border:1.5px solid #ffc4d8;padding:16px;border-radius:18px;animation:slidein .6s var(--ease) both;animation-delay:calc(var(--i)*.12s);color:var(--ink);font-size:15px;line-height:1.45}
+.plist b{display:block;color:var(--red);margin-bottom:4px}
+
+/* finale */
+.end{background:var(--red);color:#fff;overflow:hidden;padding-block:clamp(130px,14vw,200px) calc(clamp(96px,12vw,170px) + env(safe-area-inset-bottom,0px))}
+.floaters{position:absolute;inset:0;pointer-events:none}
+.floaters img{position:absolute;bottom:-160px;left:var(--x);width:var(--s);animation:rise var(--t) linear var(--dl) infinite}
+.end .wrap{z-index:2}
+.end h2{font-size:clamp(56px,8vw,124px);max-width:12em;margin:0 auto}
+@media(max-width:600px){.end .br{display:none}}
+.end .lead{color:#fff}
+.end .btn{background:#fff;color:var(--red);margin-top:28px}
+.end .btn:hover{background:var(--soft)}
+
+.bit{position:fixed;left:0;top:0;z-index:96;pointer-events:none;will-change:transform}
+
+/* motion */
+.motion .rv{opacity:0;translate:0 40px;transition:opacity .9s var(--ease),translate .9s var(--ease);transition-delay:var(--d,0s)}
+.motion .rv.in{opacity:1;translate:0 0}
+.motion [data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.24em .04em .1em;margin:-.24em -.04em -.1em}
+.motion [data-split] .w>span{display:inline-block;translate:0 115%;transition:translate .9s var(--ease);transition-delay:var(--d,0s)}
+.motion [data-split].in .w>span{translate:0 0}
+.motion .hero h1 .ln>span{animation:up 1s var(--ease) both}
+.motion .hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+.motion .h{animation:pop 1s var(--spring) both;animation-delay:var(--e,.3s)}
+.motion .grid figure{opacity:0;scale:.4;transition:opacity .4s,scale .8s var(--spring);transition-delay:var(--d,0s)}
+.motion .grid.in figure{opacity:1;scale:1}
+
+@keyframes up{from{transform:translateY(110%)}to{transform:none}}
+@keyframes pop{from{scale:0;opacity:0}to{scale:1;opacity:1}}
+@keyframes popcard{from{scale:.9;opacity:0}to{scale:1;opacity:1}}
+@keyframes bob{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
+@keyframes flip{from{transform:translateY(-30%) rotateX(85deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(224,11,31,.4)}100%{box-shadow:0 0 0 26px rgba(224,11,31,0)}}
+@keyframes rise{to{transform:translateY(calc(-100vh - 700px)) rotate(var(--r))}}
+@keyframes slidein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes flick{0%{background-image:url("{{GRAIN1}}")}33%{background-image:url("{{GRAIN2}}")}66%{background-image:url("{{GRAIN3}}")}}
+
+@media(max-width:980px){nav ul{display:none}.stk-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .hero{display:block;min-height:0;padding-top:calc(76px + env(safe-area-inset-top,0px))}
+  .hearts{position:relative;inset:auto;height:46vw;margin:0 calc(-1*max(5vw,16px)) 4px}
+  .p1{width:30%;left:35%;top:2%;rotate:-6deg}.p2{width:22%;left:2%;top:26%}.p3{width:22%;right:2%;top:22%}.p4,.p5,.p6{display:none}
+
+  .plist{grid-template-columns:minmax(0,1fr)}.checks{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.how ol{grid-template-columns:minmax(0,1fr)}.how li{display:flex;gap:12px;text-align:left;align-items:baseline}.how li::before{font-size:28px;flex:none}.row2{grid-template-columns:minmax(0,1fr)}.result{grid-template-columns:minmax(0,84px) minmax(0,1fr);gap:14px}.zip input{max-width:none}.zip .btn{width:100%}.brand img{height:28px}.pill{padding:10px 14px 8px;font-size:12px}.count{padding:10px 18px 10px}.vframe{border-radius:16px}.vtag{font-size:10px;left:10px;bottom:10px}.xo{display:none}.vmsg{font-size:12px;border-radius:14px}.picks{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('motion')}catch(e){}</script>
+
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top">{{NAVLOGO}}</a>
+  <ul><li><a href="#film">The film</a></li><li><a href="#stickers">Sticker pack</a></li><li><a href="#nominate">Nominate</a></li><li><a href="#plans">Date plans</a></li></ul>
+  <a class="pill" href="#stickers">Buy a second chance</a>
+</div><div class="prog" id="prog"></div></nav>
+
+<section class="band hero soft" id="top">
+  <div class="hearts" id="hearts">
+    <span class="h p1" data-sp="-.10" data-dp="12" style="--e:.35s"><img src="{{IMG:run-it-back}}" alt="RUN IT BACK heart"></span>
+    <span class="h p2" data-sp="-.18" data-dp="18" style="--e:.45s"><img src="{{IMG:take-two}}" alt="TAKE TWO heart"></span>
+    <span class="h p3" data-sp="-.14" data-dp="14" style="--e:.4s"><img src="{{IMG:miss-us}}" alt="MISS US heart"></span>
+    <span class="h p4" data-sp="-.22" data-dp="20" style="--e:.5s"><img src="{{IMG:lets-chat}}" alt="LETS CHAT heart"></span>
+    <span class="h p5" data-sp="-.30" data-dp="28" style="--e:.6s"><img src="{{IMG:what-if}}" alt="WHAT IF heart"></span>
+    <span class="h p6" data-sp="-.28" data-dp="26" style="--e:.65s"><img src="{{IMG:call-me}}" alt="CALL ME heart"></span>
+  </div>
+  <div class="wrap">
+    {{HEROLOGO}}
+    <span class="tagpill rv">Limited edition · Feb 14, 2027</span>
+    <h1 class="disp"><span class="ln"><span>Second Chance</span></span><span class="ln"><span>Hearts</span></span></h1>
+    <p class="lead rv" style="--d:.35s">Valentine's Day and the Big Game land on the same Sunday this year. If you fumble it, we've got you. Somebody has to.</p>
+    <div class="count rv" style="--d:.5s" role="timer" aria-label="Countdown to Valentine's Day 2027">
+      <div><b id="d">00</b><small>Days</small></div><i>:</i>
+      <div><b id="h">00</b><small>Hours</small></div><i>:</i>
+      <div><b id="m">00</b><small>Min</small></div><i>:</i>
+      <div><b id="s">00</b><small>Sec</small></div>
+    </div>
+    <p class="cap rv" id="cap" style="--d:.55s">Until you have to pick a side.</p>
+    <div class="ctas rv" style="--d:.65s">
+      <a class="btn" href="#stickers">Buy a second chance</a>
+      <a class="ghost" href="#nominate">Nominate someone who'll pick the game</a>
+    </div>
+  </div>
+</section>
+
+<div class="mqwrap" aria-hidden="true"><div class="mq"><div id="mq"></div></div></div>
+
+<section class="band film soft" id="film">
+  <div class="wrap">
+    <span class="tagpill rv">Coming before kickoff</span>
+    <h2 class="disp" data-split>The film</h2>
+  </div>
+  <div class="vwrap">
+    <!-- VIDEO PLACEHOLDER (16:9). When the film is ready, replace the .vposter div with:
+         <video src="second-chance-film.mp4" poster="poster.jpg" controls playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video> -->
+    <div class="vframe" id="vframe" role="button" tabindex="0" aria-label="Play the film (coming soon)">
+      <div class="vposter field" style="position:absolute;inset:0">
+        <div class="yd t" aria-hidden="true"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+        <div class="yd b" aria-hidden="true"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+        <span class="xo" style="left:7%;top:22%">x — o</span>
+        <span class="xo" style="right:8%;top:24%;transform:rotate(5deg)">xo xo</span>
+        <span class="xo" style="right:14%;bottom:22%">xo</span>
+        <div class="vtitle"><div class="play"></div><span class="disp">Second Chance Hearts</span></div>
+        <div class="film-fx"></div>
+      </div>
+      <span class="vtag">16:9 placeholder · film coming soon</span>
+      <div class="vmsg" id="vmsg">It drops before kickoff. Unlike you, it'll be on time.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band stk" id="stickers"><div class="wrap">
+  <span class="rule"></span>
+  <h2 class="disp" data-split>The sticker pack</h2>
+  <p class="lead rv">Ten hearts for iMessage, for the apology text you'll be sending at 10:47&nbsp;PM.</p>
+  <p class="hint rv">Tap any heart to send it to Sam.</p>
+  <div class="stk-layout">
+    <div class="phone rv" aria-label="Example iMessage conversation using the stickers">
+      <div class="scr">
+        <div class="sb"><span>10:48</span><span class="isl"></span><span class="sbr"><i class="sig"><i></i><i></i><i></i><i></i></i><i class="bat"></i></span></div>
+        <div class="hdr"><span class="back">‹</span><span class="av">S</span><b>Sam</b></div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="bar"><span class="plus">+</span><span class="field-i">iMessage</span></div>
+        <div class="drawer"><div class="dh">Second Chance Hearts</div><div class="dgrid" id="dgrid"></div></div>
+      </div>
+    </div>
+    <div class="stk-side">
+      <div class="grid" id="grid"></div>
+      <div class="how rv">
+        <h3 class="disp">Add them to iMessage</h3>
+        <ol>
+          <li><span>On your iPhone, press and hold a heart and tap <b>Save to Photos</b>.</span></li>
+          <li><span>Open it in Photos, press and hold the heart, and tap <b>Add Sticker</b>.</span></li>
+          <li><span>In Messages, tap <b>+</b>, then <b>Stickers</b>. Send one.</span></li>
+        </ol>
+        <p class="note">Works on iOS 17 and later.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band nom field" id="nominate"><div class="wrap">
+  <h2 class="disp" data-split>Nominate someone who will pick the game</h2>
+  <div class="ncard rv" style="--d:.15s">
+    <form id="nomform" novalidate>
+      <div class="row2">
+        <div><label for="nname">Their first name</label><input type="text" id="nname" maxlength="30" placeholder="Kevin" autocomplete="off"></div>
+        <div><label for="nrel">They are your</label><select id="nrel"><option>Partner</option><option>Roommate</option><option>Best friend</option><option>Brother-in-law</option><option>Coworker</option><option>Dad</option><option>Me, honestly</option></select></div>
+      </div>
+      <fieldset><legend>Evidence</legend><div class="checks" id="checks"></div></fieldset>
+      <fieldset><legend>The heart they'll need</legend><div class="picks" id="picks"></div></fieldset>
+      <div class="submit"><button class="btn" type="submit">Submit nomination</button></div>
+      <div id="nomout" aria-live="polite"></div>
+    </form>
+  </div>
+</div></section>
+
+<section class="band plans soft" id="plans"><div class="wrap">
+  <span class="rule"></span>
+  <h2 class="disp" data-split>Already fumbled? There's overtime.</h2>
+  <p class="lead rv">Monday, February 15 is Presidents' Day. Most of you have the day off. That's overtime, and you get the ball.</p>
+  <form class="zip rv" id="zipform"><label for="zip" style="position:absolute;left:-9999px">ZIP code</label><input type="text" id="zip" inputmode="numeric" maxlength="5" placeholder="Enter ZIP code" autocomplete="postal-code"><button class="btn" type="submit">Find backup date plans</button></form>
+  <div id="out" hidden></div>
+</div></section>
+
+<section class="band end" id="end">
+  <div class="film-fx"></div>
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="disp" data-split>Every game has a loser. // Make sure it's not you.</h2>
+    <a class="btn rv" style="--d:.45s" href="#top">Buy a second chance</a>
+  </div>
+</section>
+
+
+<script>
+{
+const IMG={{IMGMAP}};
+const hearts=[
+ ["miss-us","Miss Us","For when you remember there was an us before kickoff."],
+ ["run-it-back","Run It Back","Same restaurant. Monday. You're paying."],
+ ["never2-late","Never2 Late","Technically true. Legally unverified."],
+ ["lets-chat","Lets Chat","Terrifying in any font."],
+ ["take-two","Take Two","Second date, same person."],
+ ["only-you","Only You","And the quarterback. But mostly you."],
+ ["call-me","Call Me","Not a text. A phone call. Like in a movie."],
+ ["still-the1-peach","Still The1","For the first apology."],
+ ["still-the1-pink","Still The1","For the second apology."],
+ ["what-if","What If","We just watched it together?"]
+];
+const keys=hearts.map(h=>h[0]);
+const evidence=["Already asked what time kickoff is","Owns more than one jersey","Has said \"it's just one night\"","Bought a bigger TV in January","Has a fantasy group chat with 400 unread messages","Refers to the team as \"we\""];
+const el=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const motion=document.documentElement.classList.contains('motion');
+(document.fonts?document.fonts.load('700 100px Formula'):Promise.resolve()).then(()=>{try{const c=document.createElement('canvas').getContext('2d');c.font='700 100px Formula';const m=c.measureText('H');if(m.fontBoundingBoxAscent&&m.actualBoundingBoxAscent){const fy=(m.actualBoundingBoxAscent+m.fontBoundingBoxDescent-m.fontBoundingBoxAscent)/200;if(fy>-.3&&fy<.4)document.documentElement.style.setProperty('--fy',fy.toFixed(3));}}catch(e){}});
+
+/* build */
+el('grid').innerHTML=hearts.map((h,i)=>`<figure style="--d:${i*.05}s" data-k="${h[0]}" role="button" tabindex="0" aria-label="Send ${h[1]} to Sam"><div class="tilt"><img src="${IMG[h[0]]}" alt="${h[1]} candy heart sticker" style="--b:${-i*.7}s"></div><figcaption><b>${h[1]}</b>${h[2]}</figcaption></figure>`).join('');
+const one=hearts.filter((h,i)=>i!==8).map((h,i)=>`<span>${h[1]}</span><img src="${IMG[h[0]]}" alt="">`).join('');
+el('mq').innerHTML=one+one;
+const fl=[[4,80,"miss-us",16,-2,40],[86,90,"take-two",18,-6,35],[12,60,"call-me",20,-11,-30],[78,70,"run-it-back",22,-15,-20]];
+el('floaters').innerHTML=fl.map(f=>`<img src="${IMG[f[2]]}" alt="" style="--x:${f[0]}%;--s:clamp(56px,${f[1]/10}vw,${f[1]+20}px);--t:${f[3]}s;--dl:${f[4]}s;--r:${f[5]}deg">`).join('');
+el('checks').innerHTML=evidence.map((e,i)=>`<label><input type="checkbox" id="ev${i}"${i<2?' checked':''}><span>${e}</span></label>`).join('');
+el('picks').innerHTML=hearts.map(h=>`<label class="pick" title="${h[1]}"><input type="radio" name="pick" value="${h[0]}"${h[0]==='run-it-back'?' checked':''} aria-label="${h[1]}"><img src="${IMG[h[0]]}" alt=""></label>`).join('');
+document.querySelectorAll('[data-split]').forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>w==='//'?'<br class="br">':`<span class="w"><span style="--d:${i*.05}s">${w}</span></span>`).join(' ');});
+
+/* countdown */
+const target=new Date(2027,1,14,0,0,0),end=new Date(2027,1,15,0,0,0);
+function set(id,v){const b=el(id);if(b.textContent!==v){b.textContent=v;if(motion){b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip');}}}
+function tick(){
+  const now=new Date(),ms=Math.max(0,target-now);
+  set('d',pad(Math.floor(ms/864e5)));set('h',pad(Math.floor(ms/36e5)%24));set('m',pad(Math.floor(ms/6e4)%60));set('s',pad(Math.floor(ms/1e3)%60));
+  el('cap').textContent=now<target?"Until you have to pick a side.":now<end?"It's today. Choose wisely.":"It's over. That's what the hearts are for.";
+}
+tick();const timer=setInterval(tick,1000);
+
+/* film placeholder */
+let vt;
+const vplay=()=>{const m=el('vmsg');m.classList.add('on');clearTimeout(vt);vt=setTimeout(()=>m.classList.remove('on'),2800);};
+el('vframe').addEventListener('click',vplay);
+el('vframe').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vplay();}});
+
+/* nominate */
+el('nomform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nm=el('nname').value.trim(),rel=el('nrel').value,out=el('nomout'),self=rel==='Me, honestly';
+  if(!nm&&!self){out.innerHTML='<p class="note" style="color:var(--red);text-align:center">The committee needs a first name. "Someone" is not a person.</p>';el('nname').focus();return;}
+  const n=evidence.filter((_,i)=>el('ev'+i).checked).length,odds=Math.min(99,52+n*8+(self?7:0));
+  const k=document.querySelector('input[name=pick]:checked').value,h=hearts.find(x=>x[0]===k);
+  const who=self?'You':esc(nm);
+  const msg=`I nominated you for a Second Chance heart. Valentine's Day and the Big Game are the same night this year. Odds you pick the game: ${odds}%. I already picked your heart: ${h[1].toUpperCase()}.`;
+  out.innerHTML=`<div class="result"><img src="${IMG[k]}" alt="${h[1]} heart"><div><h3 class="disp">Nomination filed: ${who}</h3><div class="odds" id="odds">${motion?'0':odds}%</div><p>Odds ${self?'you pick':'they pick'} the game over Valentine's Day, based on ${n} piece${n===1?'':'s'} of evidence. ${h[1].toUpperCase()} is on standby.</p><button type="button" class="copy" id="copy">Copy a heads-up text for ${self?'yourself':who}</button></div></div>`;
+  if(motion){const o=el('odds'),t0=performance.now();const count=t=>{const p=Math.min(1,(t-t0)/900);o.textContent=Math.round(odds*(1-(1-p)**3))+'%';if(p<1)requestAnimationFrame(count);};requestAnimationFrame(count);}
+  el('copy').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(msg);ev.target.textContent='Copied. Send it before kickoff.';}catch(err){ev.target.outerHTML=`<p class="note">Copy this: ${esc(msg)}</p>`;}});
+});
+
+/* zip */
+const plans=[
+ ["Monday, Feb 15 · 11:00 AM","Overtime brunch. It's Presidents' Day. You both have off. You have no excuse."],
+ ["Monday, Feb 15 · 7:30 PM","Dinner at the place they mentioned in October. You were nodding. Prove you were listening."],
+ ["Saturday, Feb 20","Anything with zero screens. A pottery class, a long walk, a museum where your phone is a liability."]
+];
+el('zipform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const z=el('zip').value.replace(/\D/g,'').slice(0,5),out=el('out');
+  out.hidden=false;
+  if(z.length!==5){out.innerHTML='<p class="note">That ZIP code needs five digits. Like a good apology, it needs to be complete.</p>';return;}
+  out.innerHTML=`<ul class="plist">${plans.map((p,i)=>`<li style="--i:${i}"><b>${p[0]}</b>${p[1]}</li>`).join('')}</ul><p class="note">Sample plans near ${z}. Reservations not made for you. That part's on you.</p>`;
+});
+
+/* phone chat */
+const chat=el('chat'),wait=ms=>new Promise(r=>setTimeout(r,motion?ms:0));
+el('dgrid').innerHTML=hearts.map(h=>`<button type="button" data-k="${h[0]}" aria-label="Send ${h[1]} to Sam"><img src="${IMG[h[0]]}" alt=""></button>`).join('');
+function put(cls,html){const n=document.createElement('div');n.className=cls;n.innerHTML=html;chat.appendChild(n);while(chat.children.length>16)chat.firstElementChild.remove();return n;}
+const clearR=()=>chat.querySelectorAll('.rcpt').forEach(r=>r.remove());
+async function them(t){
+  const r=chat.querySelector('.rcpt');if(r)r.textContent='Read 10:48 PM';
+  await wait(350);const ty=put('typing','<i></i><i></i><i></i>');await wait(Math.min(2300,1100+t.length*28));ty.remove();clearR();put('msg them',esc(t));await wait(420);
+}
+function me(t){clearR();put('msg me',esc(t));put('rcpt','Delivered');}
+function stk(k){clearR();const h=hearts.find(x=>x[0]===k);const n=put('smsg',`<img src="${IMG[k]}" alt="${h[1]} sticker">`);n.style.setProperty('--r',(Math.round(Math.random()*16)-8)+'deg');put('rcpt','Delivered');}
+async function intro(){
+  put('ts','<b>Sun, Feb 14</b> at 10:47 PM');
+  await wait(600);put('msg them',esc("you watched the game at dinner"));
+  await wait(1100);put('msg them',esc("on your phone. under the table."));
+  await wait(1500);me("i know. please give me another chance");
+  await wait(1400);stk('take-two');
+  await wait(1300);await them("fine. brunch tomorrow. you're paying.");
+}
+let introP=null;const start=()=>introP||(introP=intro());
+const firstReply={"miss-us":"i'm in the next room","run-it-back":"run what back. you never ran it forward.","never2-late":"it's 10:48. so, technically.","lets-chat":"oh NOW you want to talk","take-two":"you sent that one already","only-you":"only me and who else","call-me":"you have never once called me","still-the1-peach":"ok that one's a little cute","still-the1-pink":"the pink one is cuter. still mad","what-if":"what if you'd put the phone down"};
+const later=["still reading these","did they at least win","you're sending these from the couch aren't you","this is a lot of candy for one apology","brunch is at 11. don't be late","fine. but i pick the movie"];
+const used=new Set();let li=0,pend=null,busy=false;
+async function replyLoop(){
+  busy=true;await start();
+  while(pend){const k=pend;pend=null;await wait(800);if(pend)continue;
+    const t=used.has(k)?later[li++%later.length]:firstReply[k];used.add(k);await them(t);}
+  busy=false;
+}
+function send(k){start();stk(k);pend=k;if(!busy)replyLoop();}
+el('dgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)send(b.dataset.k);});
+const fromGrid=f=>{send(f.dataset.k);f.classList.add('sent');clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove('sent'),1600);};
+el('grid').addEventListener('click',e=>{const f=e.target.closest('figure[data-k]');if(f)fromGrid(f);});
+el('grid').addEventListener('keydown',e=>{const f=e.target.closest('figure[data-k]');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fromGrid(f);}});
+if(motion){const pio=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){start();pio.disconnect();}},{threshold:.85});pio.observe(chat);}else start();
+
+/* candy burst */
+const bits=[];
+function burst(x,y,n){
+  if(!motion)return;
+  for(let i=0;i<n&&bits.length<80;i++){
+    const im=new Image();im.src=IMG[keys[(Math.random()*keys.length)|0]];im.className='bit';im.alt='';
+    const s=24+Math.random()*30;im.style.width=s+'px';document.body.appendChild(im);
+    const a=-Math.PI/2+(Math.random()-.5)*2.2,v=7+Math.random()*8;
+    bits.push({im,x:x-s/2,y:y-s/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*360,vr:(Math.random()-.5)*14,life:0});
+  }
+}
+document.querySelectorAll('.h').forEach(h=>h.addEventListener('click',e=>burst(e.clientX,e.clientY,12)));
+el('end').addEventListener('click',e=>{if(!e.target.closest('a'))burst(e.clientX,e.clientY,14);});
+
+if(motion){
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,[data-split],.grid').forEach(n=>n.closest('#top')?n.classList.add('in'):io.observe(n));
+  document.querySelectorAll('.tilt').forEach(t=>{
+    t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(600px) rotateY(${x*28}deg) rotateX(${-y*28}deg) scale(1.06)`;});
+    t.addEventListener('pointerleave',()=>{t.style.transform='';});
+  });
+  let mx=0,my=0,tx=0,ty=0;
+  if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+  const nav=el('nav'),prog=el('prog'),hs=[...document.querySelectorAll('.h')],flo=el('floaters'),endb=el('end'),vframe=el('vframe');
+  const mq=el('mq');let x=0,w=0,lastY=scrollY,vel=0;
+  const measure=()=>{w=mq.scrollWidth/2;};measure();addEventListener('resize',measure);addEventListener('load',measure);if(document.fonts)document.fonts.ready.then(measure);
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  function frame(){
+    const y=scrollY,vh=innerHeight,max=document.documentElement.scrollHeight-vh;
+    vel+=((y-lastY)-vel)*.12;lastY=y;tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
+    prog.style.transform=`scaleX(${max>0?clamp(y/max):0})`;
+    nav.classList.toggle('scrolled',y>30);
+    if(y<vh*1.4)for(const h of hs)h.style.translate=`${tx*h.dataset.dp*1.6}px ${y*h.dataset.sp+ty*h.dataset.dp*1.6}px`;
+    if(w){x-=1+Math.min(7,Math.abs(vel)*.3);if(-x>=w)x+=w;mq.style.transform=`translate3d(${x}px,0,0)`;}
+    const vr=vframe.getBoundingClientRect();
+    if(vr.bottom>0&&vr.top<vh){const t=clamp(1-(vr.top-vh*.12)/(vh*.75));vframe.style.transform=`scale(${.86+.14*t})`;}
+    const e=endb.getBoundingClientRect();
+    if(e.bottom>0&&e.top<vh)flo.style.translate=`0 ${(e.top-vh/2)*-.12}px`;
+    for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.vy+=.45;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;b.life++;
+      b.im.style.transform=`translate3d(${b.x}px,${b.y}px,0) rotate(${b.r}deg)`;b.im.style.opacity=String(Math.max(0,1-b.life/80));
+      if(b.life>80||b.y>vh+80){b.im.remove();bits.splice(i,1);}}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+}
+</script>
