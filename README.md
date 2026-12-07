@@ -38,7 +38,7 @@ The one-liners come from templates in `lib/lines.js`. If `ANTHROPIC_API_KEY` is 
 
 ### Cost
 
-Each lookup makes 1 Geocoding call and about 7 Nearby Search calls. Google's free monthly allowance covers 10,000 Geocoding and 5,000 Nearby Search Pro calls, so roughly 700 lookups a month are free. After that, Nearby Search Pro is $32 per 1,000 calls, about 22 cents a lookup. The function only asks for Pro-tier fields (no ratings), which keeps every call on the cheaper SKU. With Claude on, each lookup also makes one short `claude-opus-5-5` request.
+Each lookup makes 1 Geocoding call and about 7 Nearby Search calls. Google's free monthly allowance covers 10,000 Geocoding and 5,000 Nearby Search Pro calls, so roughly 700 lookups a month are free. After that, Nearby Search Pro is $32 per 1,000 calls, about 22 cents a lookup. The function only asks for Pro-tier fields (no ratings), which keeps every call on the cheaper SKU. With Claude on, each lookup also makes one short Claude request.
 
 ### Google's rules
 
