@@ -4,3 +4,5 @@ src/fonts/
 *.woff
 *.woff2
 .DS_Store
+node_modules/
+.vercel/

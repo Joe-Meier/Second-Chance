@@ -210,7 +210,12 @@ input[type=text]:focus,select:focus{border-color:var(--red);outline:none}
 .zip .btn{font-size:22px;padding:calc(12px + var(--fy)*1em) 22px calc(12px - var(--fy)*1em)}
 .plist{list-style:none;margin:22px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:980px;text-align:left}
 .plist li{background:#fff;border:1.5px solid #ffc4d8;padding:16px;border-radius:18px;animation:slidein .6s var(--ease) both;animation-delay:calc(var(--i)*.12s);color:var(--ink);font-size:15px;line-height:1.45}
-.plist b{display:block;color:var(--red);margin-bottom:4px}
+.plist b{display:block;color:var(--red);margin-bottom:4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.plist .pt{display:block;font-family:Formula,sans-serif;font-weight:700;text-transform:uppercase;font-size:26px;line-height:1;color:var(--red);margin:2px 0 6px;padding-top:calc(var(--fy)*1em)}
+.plist .maps{display:block;margin-top:8px;font-size:13px;font-weight:700}
+.plist .maps a{color:var(--red);text-underline-offset:3px}
+.gmaps{margin:8px 0 0;font:400 12px/1.2 Roboto,Arial,sans-serif;letter-spacing:normal;color:#1F1F1F;white-space:nowrap}
+.zip .btn:disabled{opacity:.7}
 
 /* finale */
 .end{background:var(--red);color:#fff;overflow:hidden;padding-block:clamp(130px,14vw,200px) calc(clamp(96px,12vw,170px) + env(safe-area-inset-bottom,0px))}
@@ -449,17 +454,35 @@ el('nomform').addEventListener('submit',e=>{
 });
 
 /* zip */
-const plans=[
- ["Monday, Feb 15 · 11:00 AM","Overtime brunch. It's Presidents' Day. You both have off. You have no excuse."],
- ["Monday, Feb 15 · 7:30 PM","Dinner at the place they mentioned in October. You were nodding. Prove you were listening."],
- ["Saturday, Feb 20","Anything with zero screens. A pottery class, a long walk, a museum where your phone is a liability."]
+// The ZIP lookup asks the date-ideas function for real places. If the site and the
+// function live on different domains, put the function's full URL here.
+const DATE_API='/api/date-ideas';
+const samplePlans=[
+ {day:"Mon, Feb 15",time:"11:00 AM",title:"Coffee and a walk",line:"Somewhere new. Phones in pockets.",places:[]},
+ {day:"Mon, Feb 15",time:"7:30 PM",title:"Movie night",line:"Their pick. No phones.",places:[]},
+ {day:"Sat, Feb 20",time:"2:00 PM",title:"A day trip",line:"Somewhere an hour away you both want to see.",places:[]}
 ];
-el('zipform').addEventListener('submit',e=>{
+const escS=v=>esc(String(v??''));
+const planCards=ideas=>`<ul class="plist">${ideas.map((p,i)=>`<li style="--i:${i}"><b>${escS(p.day)} · ${escS(p.time)}</b><strong class="pt">${escS(p.title)}</strong>${escS(p.line)}${p.places&&p.places.length?`<span class="maps">${p.places.filter(x=>x.mapsUrl).map(x=>`<a href="${escS(x.mapsUrl)}" target="_blank" rel="noopener">${escS(x.name)}</a>`).join(' · ')}</span>`:''}</li>`).join('')}</ul>`;
+let zipBusy=false;
+el('zipform').addEventListener('submit',async e=>{
   e.preventDefault();
-  const z=el('zip').value.replace(/\D/g,'').slice(0,5),out=el('out');
+  if(zipBusy)return;
+  const z=el('zip').value.replace(/\D/g,'').slice(0,5),out=el('out'),btn=el('zipform').querySelector('button');
   out.hidden=false;
   if(z.length!==5){out.innerHTML='<p class="note">That ZIP code needs five digits. Like a good apology, it needs to be complete.</p>';return;}
-  out.innerHTML=`<ul class="plist">${plans.map((p,i)=>`<li style="--i:${i}"><b>${p[0]}</b>${p[1]}</li>`).join('')}</ul><p class="note">Sample plans near ${z}. Reservations not made for you. That part's on you.</p>`;
+  zipBusy=true;btn.disabled=true;const label=btn.textContent;btn.textContent='Looking nearby';
+  out.innerHTML=`<p class="note">Checking what's open near ${z}.</p>`;
+  let data=null,status=0;
+  try{const r=await fetch(`${DATE_API}?zip=${z}`,{signal:AbortSignal.timeout(20000)});status=r.status;if((r.headers.get('content-type')||'').includes('json'))data=await r.json();}catch(err){}
+  zipBusy=false;btn.disabled=false;btn.textContent=label;
+  if(data&&data.source==='google'&&Array.isArray(data.ideas)){
+    out.innerHTML=planCards(data.ideas)+`<p class="note">Real places near ${esc(data.area||z)}. Reservations not made for you. That part's on you.</p><p class="gmaps" translate="no">Google Maps</p>`;
+  }else if(status===404){
+    out.innerHTML=planCards(samplePlans)+`<p class="note">We couldn't find ${z}. Here are sample plans instead.</p>`;
+  }else{
+    out.innerHTML=planCards(samplePlans)+`<p class="note">Sample plans for ${z}. Reservations not made for you. That part's on you.</p>`;
+  }
 });
 
 /* phone chat */
